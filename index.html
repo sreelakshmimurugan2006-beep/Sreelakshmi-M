@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        .navbar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #00d4ff;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid #00d4ff;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.6); }
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .hero .description {
+            max-width: 600px;
+            color: #bbb;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===== SECTION STYLING ===== */
+        .section {
+            padding: 60px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #00d4ff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            line-height: 1.9;
+            font-size: 17px;
+            color: #ccc;
+            text-align: center;
+        }
+
+        .about-content span {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* ===== EDUCATION CARDS ===== */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+            border-color: #00d4ff;
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 15px;
+            color: #fff;
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            border-color: #00d4ff;
+        }
+
+        .skill-item h4 {
+            margin-bottom: 12px;
+            color: #fff;
+            font-size: 17px;
+        }
+
+        .skill-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .skill-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            transition: width 1.5s ease;
+        }
+
+        .skill-item .percentage {
+            text-align: right;
+            font-size: 14px;
+            color: #00d4ff;
+            margin-top: 5px;
+        }
+
+        /* ===== INTERNSHIP SECTION ===== */
+        .internship-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7, #00d4ff, #7b2ff7);
+            border-radius: 20px;
+            z-index: -1;
+            background-size: 300%;
+            animation: glowing 3s linear infinite;
+        }
+
+        .internship-card::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: #1a1a3e;
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        @keyframes glowing {
+            0% { background-position: 0 0; }
+            50% { background-position: 300% 0; }
+            100% { background-position: 0 0; }
+        }
+
+        .internship-card .institution {
+            font-size: 28px;
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .internship-card .role {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .internship-card .details {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 212, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #00d4ff;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* ===== FOCUS AREA ===== */
+        .focus-container {
+            text-align: center;
+        }
+
+        .focus-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 50px;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+
+        .focus-box:hover {
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+        }
+
+        .focus-box .focus-icon {
+            font-size: 40px;
+        }
+
+        .focus-box h3 {
+            font-size: 20px;
+            color: #00d4ff;
+        }
+
+        .focus-box p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-container {
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .contact-item span {
+            color: #00d4ff;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .focus-box {
+                padding: 20px 30px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">&#60;/MyProfile&#62;</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#internship">Internship</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="profile-img">👨‍💻</div>
+        <h1>Your Name Here</h1>
+        <p class="tagline">BCA Graduate | PGDCA Diploma | Data Science Enthusiast</p>
+        <p class="description">
+            A passionate Computer Applications professional with expertise in Data Science using Python. 
+            IIT Palakkad Internship alumnus, dedicated to leveraging technology for innovative solutions.
+        </p>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            I am a <span>BCA Graduate</span> with a post-graduate diploma in <span>PGDCA</span>, 
+            mainly focused on <span>Computer Applications</span>. I have developed strong skills in 
+            <span>Data Science using Python</span> and have gained valuable industry exposure through 
+            my internship at <span>IIT Palakkad</span>. I am passionate about analyzing data, building 
+            intelligent solutions, and continuously learning emerging technologies in the field of 
+            computer science and data analytics.
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="icon">🎓</div>
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p>
+                    Completed undergraduate degree with a comprehensive curriculum covering 
+                    programming, database management, networking, software engineering, and 
+                    computer applications.
+                </p>
+                <span class="badge">Undergraduate Degree</span>
+            </div>
+            <div class="card">
+                <div class="icon">📜</div>
+                <h3>PGDCA - Post Graduate Diploma</h3>
+                <p>
+                    Post Graduate Diploma in Computer Applications covering advanced topics 
+                    in computer science, application development, system analysis, and 
+                    modern computing technologies.
+                </p>
+                <span class="badge">Post Graduate Diploma</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h4>🐍 Python Programming</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 90%;"></div>
+                </div>
+                <div class="percentage">90%</div>
+            </div>
+            <div class="skill-item">
+                <h4>📊 Data Science</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 85%;"></div>
+                </div>
+                <div class="percentage">85%</div>
+            </div>
+            <div class="skill-item">
+                <h4>📈 Data Analysis & Visualization</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 80%;"></div>
+                </div>
+                <div class="percentage">80%</div>
+            </div>
+            <div class="skill-item">
+                <h4>🤖 Machine Learning</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 75%;"></div>
+                </div>
+                <div class="percentage">75%</div>
+            </div>
+            <div class="skill-item">
+                <h4>🗄️ Database Management (SQL)</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 80%;"></div>
+                </div>
+                <div class="percentage">80%</div>
+            </div>
+            <div class="skill-item">
+                <h4>💻 Computer Applications</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 90%;"></div>
+                </div>
+                <div class="percentage">90%</div>
+            </div>
+            <div class="skill-item">
+                <h4>📉 Pandas / NumPy / Matplotlib</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 85%;"></div>
+                </div>
+                <div class="percentage">85%</div>
+            </div>
+            <div class="skill-item">
+                <h4>🌐 Web Technologies (HTML/CSS)</h4>
+                <div class="skill-bar">
+                    <div class="fill" style="width: 70%;"></div>
+                </div>
+                <div class="percentage">70%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERNSHIP SECTION -->
+    <section class="section" id="internship">
+        <h2 class="section-title">Internship Experience</h2>
+        <div class="internship-card">
+            <div class="icon" style="font-size: 50px; margin-bottom: 15px;">🏛️</div>
+            <div class="institution">IIT Palakkad</div>
+            <div class="role">Data Science Intern</div>
+            <p class="details">
+                Completed a prestigious internship at the <strong>Indian Institute of Technology (IIT) Palakkad</strong>, 
+                one of India's premier technical institutions. During the internship, gained hands-on experience in 
+                <strong>Data Science using Python</strong>, working on real-world datasets, performing data analysis, 
+                building predictive models, and applying machine learning techniques to solve complex problems.
+            </p>
+            <div class="verified-badge">
+                ✅ Verified Internship — IIT Palakkad
+            </div>
+        </div>
+    </section>
+
+    <!-- FOCUS AREA SECTION -->
+    <section class="section" id="focus">
+        <h2 class="section-title">Main Focus Area</h2>
+        <div class="focus-container">
+            <div class="focus-box">
+                <div class="focus-icon">🖥️</div>
+                <div>
+                    <h3>Computer Applications</h3>
+                    <p>Building and managing software applications</p>
+                </div>
+            </div>
+            <div class="focus-box">
+                <div class="focus-icon">📊</div>
+                <div>
+                    <h3>Data Science</h3>
+                    <p>Extracting insights from data using Python</p>
+                </div>
+            </div>
+            <div class="focus-box">
+                <div class="focus-icon">🧠</div>
+                <div>
+                    <h3>Machine Learning</h3>
+                    <p>Building intelligent predictive models</p>
+                </div>
+            </div>
+            <div class="focus-box">
+                <div class="focus-icon">📉</div>
+                <div>
+                    <h3>Data Visualization</h3>
+                    <p>Presenting data through visual storytelling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <a href="mailto:youremail@example.com" class="contact-btn">📧 Email Me</a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-btn">💼 LinkedIn</a>
+            <a href="https://github.com/yourprofile" target="_blank" class="contact-btn">🐙 GitHub</a>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧 Email</span>
+                    youremail@example.com
+                </div>
+                <div class="contact-item">
+                    <span>📱 Phone</span>
+                    +91 XXXXX XXXXX
+                </div>
+                <div class="contact-item">
+                    <span>📍 Location</span>
+                    Kerala, India
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Your Name. All Rights Reserved. | BCA Graduate | PGDCA | Data Science Enthusiast</p>
+    </footer>
+
+</body>
+</html>
